@@ -12,18 +12,18 @@
 
 ## 配置：`server.yml`
 
-服务端配置与可执行文件同目录。按已发布版本，配置包含以下类别（字段名与默认值以你手中版本的 `server.yml` 为准）：
+服务端配置与可执行文件同目录，使用 **YAML** 格式。仓库中提供了 `Server/server.example.yml` 作为示例（内容与服务端内置的默认模板一致），照它修改即可：
 
 | 类别 | 典型内容 |
 | --- | --- |
-| 基础 | 监听端口、最大玩家数、服务器名称与描述 |
-| 状态 | 世界状态存档路径、自动保存间隔 |
-| 玩家直连（P2P） | 总开关、撮合距离、验证周期、对端超时、过渡缓冲时长、单组人数上限、单客户端直连数上限 |
-| 世界维护 | 太空垃圾清理阈值（失去控制且部件数低于该值的碎片会被自动移除） |
-| 插件（补丁） | 是否启用插件系统（默认关闭）；启用后加载 `plugins/` 目录中的补丁 DLL |
-| 实验性功能 | 是否允许客户端提交口令解锁实验性开关 |
+| 基础 | `bind_address`（监听地址）、`port`（监听端口）、`max_connections`（人数上限） |
+| 状态 | `world_path`（留空则新建空世界）、`state_path`（存档路径）、`auto_save_seconds`（自动保存间隔） |
+| 玩家 | `password`（留空表示无密码，也可用环境变量 `SFS_SERVER_PASSWORD`）、`block_duplicate_player_names` |
+| 网络与聊天 | `update_rockets_period`、`chat_message_cooldown`、`max_username_length`、`max_chat_message_length`、`debug` |
+| 实验性功能 | `experimental_access.passphrase`（留空即关闭服务端侧解锁） |
+| 玩家直连（P2P） | `p2p.enabled`、`proximity_meters`、`validation_interval_seconds`、`peer_timeout_seconds`、`transition_buffer_seconds`、`max_group_members`、`max_direct_peers_per_client` |
 
-改完配置需要重启服务端生效。
+改完配置需要重启服务端生效。IPv6 地址在 YAML 中必须加引号（`"::"` / `"::1"`），因为 `:` 在 YAML 里有语法含义。
 
 ## 网络要求
 
