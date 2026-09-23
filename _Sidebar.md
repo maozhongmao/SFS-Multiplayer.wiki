@@ -10,6 +10,7 @@
 - [已知问题](Known-Issues)
 - [开发约定](Dev-Conventions)
 - [更新计划](Roadmap)
+- [更新日志](Changelog)
 
 ---
 
