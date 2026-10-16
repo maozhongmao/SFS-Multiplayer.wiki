@@ -32,7 +32,8 @@ dotnet build Client/src/MultiplayerSFS.Client/MultiplayerSFS.Client.csproj -c Re
 产物为单个模组 DLL（文件名含版本号）。发布归档时统一命名为：
 
 ```text
-SFS-Multiplayer-mod-1.6-<版本>.dll        # 例：SFS-Multiplayer-mod-1.6-V1.1.4.5.dll
+SFS-Multiplayer-1.6-<版本>.dll        # 游戏 1.6，例：SFS-Multiplayer-1.6-V1.4.2.5.dll
+SFS-Multiplayer-1.5-<版本>.dll        # 游戏 1.5，例：SFS-Multiplayer-1.5-V1.4.2.5.dll
 ```
 
 安装方式：把该 DLL 放进游戏的 `Mods` 目录。**前提是已安装 Mod Loader 与 `UITools` 前置模组。**

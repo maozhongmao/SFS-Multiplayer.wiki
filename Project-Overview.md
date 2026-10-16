@@ -2,7 +2,7 @@
 
 ## 这是什么
 
-SFS Multiplayer 让多名玩家进入**同一个 Spaceflight Simulator 1.6 世界**：彼此的火箭、部件、控制权、对接状态与世界时间都实时同步，并配套提供聊天、玩家列表、服务器信息等联机基础功能。
+SFS Multiplayer 让多名玩家进入**同一个 Spaceflight Simulator 世界**（支持 1.5 / 1.6）：彼此的火箭、部件、控制权、对接状态与世界时间都实时同步，并配套提供聊天、玩家列表、服务器信息等联机基础功能。
 
 它是**独立开发的非官方联机工具**，与 Spaceflight Simulator 官方团队及其权利人没有隶属、授权或合作关系；不修改游戏本体文件，也不会改动玩家已有的 SFS 存档。
 
@@ -32,14 +32,14 @@ SFS Multiplayer 让多名玩家进入**同一个 Spaceflight Simulator 1.6 世�
 
 ## 使用前提
 
-- **Steam 版 Spaceflight Simulator 1.6**；
-- 支持 SFS 1.6 的 **Mod Loader**；
+- **Steam 版 Spaceflight Simulator 1.5 或 1.6**；
+- 对应游戏版本的 **Mod Loader**；
 - **`UITools` 前置模组**（客户端模组的界面依赖它）；
 - **相互匹配**的客户端模组与服务端程序：版本不匹配会出现握手失败或行为异常。
 
 ## 玩家视角的最小流程
 
-1. 安装 SFS 1.6、Mod Loader 与 `UITools`；
+1. 安装 SFS 1.5 或 1.6、Mod Loader 与 `UITools`；
 2. 把与服务端匹配的客户端模组 DLL 放进游戏的 `Mods` 目录；
 3. 启动服务端（见 [部署与运维](Deployment)）；
 4. 游戏内 Multiplayer 菜单填写服务器地址与端口；

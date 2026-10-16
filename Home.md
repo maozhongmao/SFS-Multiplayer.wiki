@@ -1,6 +1,6 @@
 # 太空飞行模拟多人游戏 · 维基
 
-Spaceflight Simulator 1.6 的实时多人联机项目，由**客户端模组**与**独立服务端**两部分组成。
+Spaceflight Simulator **1.5 / 1.6** 的实时多人联机项目，由**客户端模组**与**独立服务端**两部分组成。
 
 > **范围说明**：本维基只描述**已发布版本**的行为，当前正式版本为 **V1.4.2.5**。开发中的改动不在此列出；若本文档与代码不一致，以代码为准。
 
@@ -26,7 +26,7 @@ Spaceflight Simulator 1.6 的实时多人联机项目，由**客户端模组**�
 
 ## 玩家最小上手流程
 
-1. 安装 Steam 版 Spaceflight Simulator 1.6、支持 1.6 的 Mod Loader，以及 `UITools` 前置模组；
+1. 安装 Steam 版 Spaceflight Simulator（**1.5 或 1.6**）、对应版本的 Mod Loader，以及 `UITools` 前置模组；
 2. 从 [Releases](https://github.com/maozhongmao/SFS-Multiplayer/releases) 下载**与服务端匹配**的客户端模组 DLL，放入游戏的 `Mods` 目录；
 3. 启动服务端（按机器架构选择文件，配置见 [部署与运维](Deployment)）；
 4. 在游戏内 Multiplayer 菜单填写服务器地址与端口，输入用户名加入。
