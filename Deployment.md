@@ -10,20 +10,39 @@
 4. 确认监听端口在路由器/防火墙/云安全组上放行（**TCP 与 UDP 都要放行**，见下）；
 5. 让玩家用与本次服务端**同版本**的客户端模组加入。
 
-## 配置：`server.yml`
+## 配置：`data/server-config.json`
 
-服务端配置与可执行文件同目录，使用 **YAML** 格式。仓库中提供了 `Server/server.example.yml` 作为示例（内容与服务端内置的默认模板一致），照它修改即可：
+**当前主线的 C++ 服务端**使用 **JSON** 配置：默认读取进程工作目录下的 `data/server-config.json`，
+文件不存在时不报错（直接用内置默认值）。也可以用 `--config <文件>` 指定其他位置。
+
+生效优先级：**命令行参数 > 环境变量 > 配置文件 > 内置默认值**。
+
+仓库里 `Server/server.example.json` 是 C++ 服务端的示例；`Server/server.example.yml` 是 **.NET 原型服务端**的示例，两者**不要混用**。
 
 | 类别 | 典型内容 |
 | --- | --- |
-| 基础 | `bind_address`（监听地址）、`port`（监听端口）、`max_connections`（人数上限） |
-| 状态 | `world_path`（留空则新建空世界）、`state_path`（存档路径）、`auto_save_seconds`（自动保存间隔） |
-| 玩家 | `password`（留空表示无密码，也可用环境变量 `SFS_SERVER_PASSWORD`）、`block_duplicate_player_names` |
-| 网络与聊天 | `update_rockets_period`、`chat_message_cooldown`、`max_username_length`、`max_chat_message_length`、`debug` |
-| 实验性功能 | `experimental_access.passphrase`（留空即关闭服务端侧解锁） |
-| 玩家直连（P2P） | `p2p.enabled`、`proximity_meters`、`validation_interval_seconds`、`peer_timeout_seconds`、`transition_buffer_seconds`、`max_group_members`、`max_direct_peers_per_client` |
+| 基础 | 监听地址与端口、人数上限、密码 |
+| 状态 | 世界路径、存档路径、自动保存间隔 |
+| 作弊策略 | 一个总开关决定客户端**是否显示作弊入口**，另有十项独立开关逐项放行/拦截 |
+| 日志 | 按 net / world / p2p / plugin / config / error 分类开关；级别与彩色输出可调 |
+| 玩家直连（P2P） | 是否启用、距离阈值、校验间隔、超时与缓冲等 |
 
-改完配置需要重启服务端生效。IPv6 地址在 YAML 中必须加引号（`"::"` / `"::1"`），因为 `:` 在 YAML 里有语法含义。
+命令行可临时覆盖常用项，例如：
+
+```sh
+./sfs-server-kcp-arm --port 9806 --max-players 16 --state data/state.json --config data/server-config.json
+```
+
+### 插件
+
+服务端的插件系统由编译期开关决定是否编入（官方发布版本已包含）。运行期：
+
+```sh
+SFS_PLUGINS=1 SFS_PLUGIN_PATH=plugins/my_plugin.qbc ./sfs-server-kcp-arm --port 9806
+SFS_PLUGINS=0 ./sfs-server-kcp-arm --port 9806     # 临时关闭
+```
+
+插件本身的编写方式见 [插件系统](Plugins)。
 
 ## 网络要求
 

@@ -10,10 +10,11 @@
 - [已知问题](Known-Issues)
 - [开发约定](Dev-Conventions)
 - [更新计划](Roadmap)
+- [插件系统](Plugins)
 - [更新日志](Changelog)
 
 ---
 
-- [主 README](https://github.com/maozhongmao/Spaceflight-simulator-Multiplayer/blob/main/README.md)
+- [主 README](https://github.com/maozhongmao/SFS-Multiplayer/blob/main/README.md)
 - [Releases](https://github.com/maozhongmao/Spaceflight-simulator-Multiplayer/releases)
 - [安全策略](https://github.com/maozhongmao/Spaceflight-simulator-Multiplayer/blob/main/SECURITY.md)
