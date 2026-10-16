@@ -60,7 +60,7 @@ SFS_PLUGINS=1 SFS_PLUGIN_PATH=my_plugin.qbc ./sfs-server-kcp-arm --port 9806
 | --- | --- | --- |
 | `example_01_log.js` | 日志 | 无需命令（每 30 秒自动输出一行）|
 | `example_02_message.js` | 消息 | `hi`（全体广播）、`dm`（私聊）|
-| `example_03_query.js` | 查询 | `status` |
+| `example_03_query.js` | 查询 | `qstatus`（**别用 `status`**，那是服务端内置命令）|
 | `example_04_admin.js` | 管理 | `clean`、`speed2`、`boot` |
 | `example_05_rocket.js` | 火箭 | 无需命令（演示接口形状）|
 
