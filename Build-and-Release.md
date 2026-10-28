@@ -97,3 +97,26 @@ chmod +x SFS-Multiplayer-Server-linux-<arch>
 - **客户端连不上/握手失败**：先检查模组与服务端版本是否匹配；
 - **Linux 服务端起不来**：确认已 `chmod +x`，并确认 `server.yml` 与可执行文件在同一目录；
 - **端口被占用**：确认没有残留的服务端进程占用同一端口。
+
+## 手机端（Android）构建
+
+注入层（NDK，产物 `libsfsmp.so`）：
+
+```powershell
+& '<NDK>/toolchains/llvm/prebuilt/windows-x86_64/bin/aarch64-linux-android24-clang.cmd' `
+  -shared -fPIC -O2 -I"Server/cpp/src/third_party/kcp" `
+  -o so-out/vNNN.so src/v64.c src/mp_net.c "Server/cpp/src/third_party/kcp/ikcp.c"
+```
+
+补丁安装器（无 Gradle，直接用 aapt2 + javac + d8 + 签名）：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File Android/patchapp/build.ps1
+# 产物：Android/patchapp/out/patchapp-aligned-signed.apk
+```
+
+注意事项：
+
+- 编译注入层必须同时带上 `mp_net.c` 与 `ikcp.c`，否则 `.so` 会留下未定义符号；
+- 补丁包必须**非增量安装**（`adb install --no-incremental`），增量安装会在运行时 dlopen 失败；
+- `resources.arsc` 必须 STORED 且 4 字节对齐，否则 Android 30+ 在 parse 阶段直接拒装。

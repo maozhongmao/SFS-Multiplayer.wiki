@@ -10,6 +10,7 @@
 - [已知问题](Known-Issues)
 - [开发约定](Dev-Conventions)
 - [更新计划](Roadmap)
+- [手机端补丁](Android-Patch)
 - [插件系统](Plugins)
 - [更新日志](Changelog)
 
